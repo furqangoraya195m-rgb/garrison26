@@ -200,3 +200,217 @@ footer {
  .remarks-edit:empty:before{content:""}
  .result-marks-table thead th,.result-total-row{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* ===== RESULT CARD PRINT FIX ===== */
+
+/* Result card must always have a plain white background */
+.result-card-print {
+  background: #fff !important;
+  background-image: none !important;
+  color: #172033 !important;
+  border: 1px solid #cbd5e1;
+}
+
+/* Signature section */
+.result-signatures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  margin-top: 48px;
+  padding: 10px 24px 0;
+  text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  visibility: visible !important;
+}
+
+.signature-block {
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+  min-width: 0;
+  visibility: visible !important;
+}
+
+.signature-line {
+  display: block !important;
+  height: 1px;
+  width: 100%;
+  border-top: 1px solid #000;
+  margin-top: 18px;
+  visibility: visible !important;
+}
+
+.signature-block strong {
+  display: block !important;
+  color: #000 !important;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  visibility: visible !important;
+}
+
+/* Result card print */
+@media print {
+
+  @page {
+    margin: 10mm;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .result-print-area,
+  .result-print-area * {
+    visibility: visible !important;
+  }
+
+  .result-print-area {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .result-tools,
+  .sidebar,
+  .topbar,
+  .main > footer,
+  .toolbar,
+  .actions,
+  .no-print,
+  .form-card {
+    display: none !important;
+  }
+
+  .result-card-print {
+    display: flex !important;
+    flex-direction: column !important;
+    background: #fff !important;
+    background-image: none !important;
+    color: #000 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .result-card-print:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .result-card-heading {
+    display: grid !important;
+    grid-template-columns: 72px minmax(0, 1fr) 72px;
+    align-items: center;
+    text-align: center;
+    border-bottom: 3px double #000;
+    padding-bottom: 12px;
+  }
+
+  .result-card-heading img {
+    display: block !important;
+    width: 64px !important;
+    height: 64px !important;
+    object-fit: contain;
+  }
+
+  .result-card-heading h2 {
+    color: #000 !important;
+    font-size: 21px;
+  }
+
+  .result-card-title,
+  .result-card-subtitle {
+    color: #000 !important;
+  }
+
+  .result-student-meta {
+    color: #000 !important;
+  }
+
+  .result-marks-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .result-marks-table th,
+  .result-marks-table td {
+    border: 1px solid #000 !important;
+    color: #000 !important;
+  }
+
+  .result-marks-table thead th,
+  .result-total-row {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .result-remarks {
+    color: #000 !important;
+  }
+
+  /* IMPORTANT: Both signatures must print */
+  .result-print-area .result-signatures {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 55px !important;
+    margin-top: 42px !important;
+    padding: 8px 24px 0 !important;
+    text-align: center !important;
+    visibility: visible !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .result-print-area .signature-block {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 7px !important;
+    visibility: visible !important;
+  }
+
+  .result-print-area .signature-line {
+    display: block !important;
+    height: 1px !important;
+    border-top: 1px solid #000 !important;
+    visibility: visible !important;
+  }
+
+  .result-print-area .signature-block strong {
+    display: block !important;
+    color: #000 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    visibility: visible !important;
+  }
+
+  .remarks-edit:empty:before {
+    content: "";
+  }
+}
+
+@media (max-width: 760px) {
+  .result-signatures {
+    gap: 20px;
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+}
