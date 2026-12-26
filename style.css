@@ -414,3 +414,14 @@ footer {
     padding-right: 5px;
   }
 }
+/* Result Card: remove all background images */
+@media print {
+  body,
+  .main,
+  .content,
+  .result-print-area,
+  .result-card-print {
+    background: #fff !important;
+    background-image: none !important;
+  }
+}
