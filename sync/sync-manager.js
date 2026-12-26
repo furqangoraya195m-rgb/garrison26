@@ -1,7 +1,7 @@
 /* Google Apps Script sync with immediate pending upload and 5-minute downloads. */
 (function () {
   'use strict';
-  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyKewZKHrSQhY7o6twJHsKzZl-z7sx3Zgj3hGLIqCfHwyTUKepI3WoLt3YkZO3PYpuz/exec';
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbywEAuoNOdalhL1zokxahfrm-Y83XYe00n67177P4xhDbmKNNAZcL0M6N_UmG8x77dhSQ/exec';
   const BATCH_SIZE = 300;
   const DOWNLOAD_INTERVAL_MS = 5 * 60 * 1000;
   let sessionToken = '';
